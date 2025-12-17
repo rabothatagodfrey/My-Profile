@@ -1,0 +1,203 @@
+.terminal {
+  background: rgba(13, 17, 23, 0.95);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.3), 0 0 40px rgba(0, 255, 65, 0.1),
+    inset 0 0 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  max-width: 800px;
+  width: 100%;
+  font-family: "Fira Code", monospace;
+}
+
+/* Terminal Header */
+.terminal-header {
+  background: linear-gradient(180deg, #2d2d2d 0%, #1a1a1a 100%);
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #333;
+}
+
+.terminal-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.terminal-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.terminal-btn:hover {
+  opacity: 0.8;
+}
+
+.terminal-btn.close {
+  background: #ff5f56;
+  box-shadow: 0 0 5px #ff5f56;
+}
+
+.terminal-btn.minimize {
+  background: #ffbd2e;
+  box-shadow: 0 0 5px #ffbd2e;
+}
+
+.terminal-btn.maximize {
+  background: #27ca40;
+  box-shadow: 0 0 5px #27ca40;
+}
+
+.terminal-title {
+  color: #888;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terminal-icon {
+  font-size: 16px;
+}
+
+.terminal-tabs {
+  display: flex;
+  gap: 5px;
+}
+
+.terminal-tabs .tab {
+  background: rgba(0, 255, 65, 0.1);
+  color: var(--matrix-green);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.terminal-tabs .tab.active {
+  background: rgba(0, 255, 65, 0.2);
+}
+
+/* Terminal Body */
+.terminal-body {
+  padding: 20px;
+  min-height: 400px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* System Info */
+.system-info {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed rgba(0, 255, 65, 0.3);
+}
+
+.system-info pre {
+  color: var(--retro-cyan);
+  font-size: 10px;
+  line-height: 1.2;
+  text-shadow: 0 0 10px var(--retro-cyan);
+}
+
+.system-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.system-details p {
+  font-size: 12px;
+  color: var(--text-gray);
+}
+
+.system-details .label {
+  color: var(--matrix-green);
+  margin-right: 10px;
+}
+
+/* Terminal Content */
+.terminal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.terminal-line {
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.prompt {
+  color: var(--matrix-green);
+  white-space: pre;
+}
+
+.command {
+  color: var(--text-white);
+}
+
+.output {
+  color: var(--text-gray);
+  padding-left: 20px;
+  display: block;
+  margin: 5px 0;
+}
+
+.cursor {
+  color: var(--matrix-green);
+  animation: none;
+}
+
+.cursor.blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Scrollbar */
+.terminal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+  background: var(--matrix-green);
+  border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .system-info {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .system-info pre {
+    font-size: 8px;
+  }
+
+  .terminal-body {
+    padding: 15px;
+  }
+}

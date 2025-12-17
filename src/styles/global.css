@@ -1,0 +1,299 @@
+/* ============================================
+   DARK MODE VARIABLES (Default)
+   ============================================ */
+:root {
+  /* Primary Colors */
+  --primary: #00ff41;
+  --primary-dark: #00cc33;
+  --primary-light: #33ff66;
+  --primary-glow: rgba(0, 255, 65, 0.4);
+
+  /* Accent Colors */
+  --accent-cyan: #00ffff;
+  --accent-magenta: #ff00ff;
+  --accent-yellow: #ffff00;
+  --accent-orange: #ff6b35;
+  --accent-pink: #ff0080;
+  --accent-purple: #a855f7;
+
+  /* Background Colors */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-tertiary: #1a1a1a;
+  --bg-card: rgba(20, 20, 30, 0.8);
+
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #b4b4b4;
+  --text-muted: #6b7280;
+  --text-accent: #00ff41;
+
+  /* Glass Effect - DARK MODE */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* Card Specific */
+  --card-bg: rgba(17, 17, 17, 0.8);
+  --card-bg-hover: rgba(25, 25, 35, 0.9);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-border-hover: var(--primary);
+
+  /* Input/Form */
+  --input-bg: rgba(0, 0, 0, 0.4);
+  --input-border: rgba(255, 255, 255, 0.15);
+  --input-text: #ffffff;
+  --input-placeholder: #6b7280;
+
+  /* Button */
+  --btn-primary-bg: var(--gradient-primary);
+  --btn-primary-text: #000000;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: var(--primary);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #00ff41, #00ffff);
+  --gradient-card: linear-gradient(
+    135deg,
+    rgba(0, 255, 65, 0.1),
+    rgba(0, 255, 255, 0.05)
+  );
+  --gradient-bg: radial-gradient(ellipse at top, #1a1a2e 0%, #0a0a0a 100%);
+
+  /* Terminal/Code */
+  --terminal-bg: rgba(13, 17, 23, 0.95);
+  --terminal-header: #1a1a1a;
+  --terminal-text: #e6e6e6;
+  --terminal-prompt: var(--primary);
+
+  /* Fonts */
+  --font-mono: "Fira Code", monospace;
+  --font-pixel: "Press Start 2P", cursive;
+  --font-main: "Inter", sans-serif;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ============================================
+   LIGHT MODE VARIABLES
+   ============================================ */
+body[data-theme="light"] {
+  /* Primary Colors */
+  --primary: #00aa30;
+  --primary-dark: #008825;
+  --primary-light: #00cc3a;
+  --primary-glow: rgba(0, 170, 48, 0.25);
+
+  /* Accent Colors */
+  --accent-cyan: #0099cc;
+  --accent-magenta: #cc00aa;
+  --accent-purple: #8b5cf6;
+
+  /* Background Colors */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-tertiary: #e2e8f0;
+  --bg-card: rgba(255, 255, 255, 0.9);
+
+  /* Text Colors */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-accent: #00aa30;
+
+  /* Glass Effect - LIGHT MODE */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+  /* Card Specific - LIGHT MODE */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-bg-hover: rgba(255, 255, 255, 0.95);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-hover: var(--primary);
+
+  /* Input/Form - LIGHT MODE */
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --input-border: rgba(0, 0, 0, 0.15);
+  --input-text: #1e293b;
+  --input-placeholder: #94a3b8;
+
+  /* Button - LIGHT MODE */
+  --btn-primary-text: #ffffff;
+
+  /* Gradients - LIGHT MODE */
+  --gradient-primary: linear-gradient(135deg, #00aa30, #0099cc);
+  --gradient-card: linear-gradient(
+    135deg,
+    rgba(0, 170, 48, 0.05),
+    rgba(0, 153, 204, 0.05)
+  );
+  --gradient-bg: radial-gradient(ellipse at top, #e0f2fe 0%, #f8fafc 100%);
+
+  /* Terminal/Code - LIGHT MODE */
+  --terminal-bg: rgba(248, 250, 252, 0.95);
+  --terminal-header: #e2e8f0;
+  --terminal-text: #1e293b;
+  --terminal-prompt: var(--primary);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-bg);
+  z-index: -2;
+  transition: background var(--transition-slow);
+}
+
+/* ============================================
+   GLASS CARD - Universal
+   ============================================ */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-normal);
+}
+
+.glass-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--glass-shadow), 0 0 30px var(--primary-glow);
+}
+
+/* ============================================
+   SECTION STYLES
+   ============================================ */
+.section-header {
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 8px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+}
+
+.tag-number {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tag-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent-cyan);
+}
+
+.section-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(20px, 4vw, 32px);
+  color: var(--text-primary);
+  text-shadow: 0 0 30px var(--primary-glow);
+}
+
+.title-bracket {
+  color: var(--accent-magenta);
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  border: none;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--btn-primary-text);
+  box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px var(--primary-glow);
+}
+
+.btn-secondary {
+  background: var(--glass-bg);
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  color: var(--bg-primary);
+  transform: translateY(-3px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 5px;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--bg-primary);
+}

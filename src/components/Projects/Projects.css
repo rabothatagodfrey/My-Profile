@@ -1,0 +1,184 @@
+/* ============================================
+   PROJECTS SECTION
+   ============================================ */
+.projects {
+  min-height: 100vh;
+  padding: 100px 30px;
+}
+
+.projects-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 25px;
+}
+
+/* ============================================
+   PROJECT CARD
+   ============================================ */
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all var(--transition-normal);
+  animation: fadeInUp 0.6s ease forwards;
+  animation-delay: var(--delay);
+  opacity: 0;
+}
+
+.project-card:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--primary);
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2), 0 0 30px var(--primary-glow);
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.difficulty-badge {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 6px 12px;
+  border: 1px solid;
+  border-radius: 6px;
+  text-shadow: 0 0 8px currentColor;
+  background: var(--glass-bg);
+  letter-spacing: 0.5px;
+}
+
+.card-links {
+  display: flex;
+  gap: 12px;
+}
+
+.card-links a {
+  color: var(--text-secondary);
+  font-size: 20px;
+  transition: all var(--transition-fast);
+  padding: 5px;
+}
+
+.card-links a:hover {
+  color: var(--primary);
+  transform: translateY(-3px);
+}
+
+/* Card Content */
+.card-title {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--text-primary);
+  font-weight: 700;
+  transition: color var(--transition-fast);
+}
+
+.project-card:hover .card-title {
+  color: var(--primary);
+}
+
+.card-description {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  flex: 1;
+}
+
+/* Tags */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-cyan);
+  background: rgba(0, 255, 255, 0.08);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* Stats */
+.card-stats {
+  display: flex;
+  gap: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.card-stats span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.card-stats svg {
+  color: var(--accent-magenta);
+  font-size: 14px;
+}
+
+/* ============================================
+   MORE PROJECTS LINK
+   ============================================ */
+.more-projects {
+  max-width: 1200px;
+  margin: 50px auto 0;
+  text-align: center;
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  background: var(--glass-bg);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-normal);
+  border-radius: 12px;
+}
+
+.more-link:hover {
+  background: var(--primary);
+  color: var(--bg-primary);
+  box-shadow: 0 0 35px var(--primary-glow);
+  transform: translateY(-3px);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .projects {
+    padding: 80px 20px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 22px;
+  }
+}
